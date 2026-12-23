@@ -1,131 +1,36 @@
-// ============================================================
-// Heet Patel — Portfolio — shared behavior across all pages
-// ============================================================
-
-document.addEventListener('DOMContentLoaded', function () {
-
-  /* ---------- mobile nav toggle ---------- */
-  var toggle = document.getElementById('navtoggle');
-  var links = document.getElementById('navlinks');
-  if (toggle && links) {
-    toggle.addEventListener('click', function () {
-      links.classList.toggle('open');
-    });
-  }
-
-  /* ---------- nav: shrink + solidify on scroll ---------- */
-  var nav = document.querySelector('.site-nav');
-  if (nav) {
-    var onScrollNav = function () {
-      if (window.scrollY > 12) { nav.classList.add('scrolled'); }
-      else { nav.classList.remove('scrolled'); }
-    };
-    window.addEventListener('scroll', onScrollNav, { passive: true });
-    onScrollNav();
-  }
-
-  /* ---------- home: terminal-style session log typewriter ---------- */
-  var logPanel = document.querySelector('.log-panel');
-  if (logPanel) {
-    var lines = logPanel.querySelectorAll('.log-line');
-    lines.forEach(function (line, i) {
-      setTimeout(function () { line.classList.add('show'); }, i * 550);
-    });
-
-    /* subtle 3D tilt following the cursor (desktop only) */
-    if (window.matchMedia('(pointer: fine)').matches) {
-      logPanel.addEventListener('mousemove', function (e) {
-        var r = logPanel.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width - 0.5;
-        var y = (e.clientY - r.top) / r.height - 0.5;
-        logPanel.style.transform =
-          'perspective(700px) rotateX(' + (y * -8) + 'deg) rotateY(' + (x * 10) + 'deg) translateY(-2px)';
-      });
-      logPanel.addEventListener('mouseleave', function () {
-        logPanel.style.transform = 'perspective(700px) rotateX(0) rotateY(0)';
-      });
-    }
-  }
-
-  /* ---------- projects: filter chips ---------- */
-  var filterRow = document.querySelector('.filter-row');
-  if (filterRow) {
-    var chips = filterRow.querySelectorAll('.filter-chip');
-    var cards = document.querySelectorAll('.run-card');
-    chips.forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        chips.forEach(function (c) { c.classList.remove('active'); });
-        chip.classList.add('active');
-        var f = chip.getAttribute('data-filter');
-        cards.forEach(function (card) {
-          var tags = (card.getAttribute('data-tags') || '').split(',');
-          if (f === 'all' || tags.indexOf(f) !== -1) { card.classList.remove('hidden'); }
-          else { card.classList.add('hidden'); }
-        });
-      });
-    });
-  }
-
-  /* ---------- animated stat counters ---------- */
-  function animateCount(el) {
-    var target = parseInt(el.getAttribute('data-count'), 10);
-    if (isNaN(target)) return;
-    var suffix = el.getAttribute('data-suffix') || '';
-    var duration = 1100;
-    var start = null;
-    function step(ts) {
-      if (!start) start = ts;
-      var progress = Math.min((ts - start) / duration, 1);
-      var eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = Math.round(eased * target) + suffix;
-      if (progress < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-
-  /* ---------- reveal-on-scroll: generic [data-reveal], run-cards, bars, counters ---------- */
-  var revealables = document.querySelectorAll('[data-reveal], .run-card, .bar-row');
-  var counters = document.querySelectorAll('[data-count]');
-
-  if ('IntersectionObserver' in window) {
-    var obs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { entry.target.classList.add('in-view'); }
-      });
-    }, { threshold: 0.25 });
-    revealables.forEach(function (el) { obs.observe(el); });
-
-    if (counters.length) {
-      var counterObs = new IntersectionObserver(function (entries, o) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            animateCount(entry.target);
-            o.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.6 });
-      counters.forEach(function (el) { counterObs.observe(el); });
-    }
-  } else {
-    revealables.forEach(function (el) { el.classList.add('in-view'); });
-    counters.forEach(function (el) { animateCount(el); });
-  }
-
-  /* ---------- scroll-spy: highlight nav link for section in view ---------- */
-  var spySections = document.querySelectorAll('main section[id]');
-  var spyLinks = document.querySelectorAll('.navlinks a[data-spy]');
-  if (spySections.length && spyLinks.length && 'IntersectionObserver' in window) {
-    var spyObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          var id = entry.target.getAttribute('id');
-          spyLinks.forEach(function (l) {
-            l.classList.toggle('active', l.getAttribute('href') === '#' + id);
-          });
-        }
-      });
-    }, { threshold: 0.5 });
-    spySections.forEach(function (s) { spyObs.observe(s); });
-  }
-
-});
+'use strict';
+const projects=[
+{id:'tsfm',title:'TSFM-Select',category:'AI & ML',filters:['AI & ML'],art:'forecast',artLabel:'FORECASTING · ILLUSTRATION',description:'Benchmarking foundation models against trained baselines for resource-aware time-series forecasting.',metric:'4 models · 200 matched rolling windows',tags:['Python','TimesFM 2.5','Chronos-2','DLinear'],context:'Action Learning project · EPITA · 2026',overview:'A team research project investigating when pretrained zero-shot models outperform dataset-trained and seasonal baselines under matched evaluation conditions. The MVP specification proposes an evidence-based model and context recommender.',contribution:['Owned the model benchmarking task: Seasonal Naïve, dataset-trained DLinear, frozen Chronos-2, and frozen TimesFM 2.5.','Compared models on matched rolling windows across ETTh1 and ETTh2 with consistent context and forecast horizons.','Defined the model runner and cached baseline comparison feature in the team MVP specification.'],result:'Benchmark results: TimesFM 2.5 achieved 1.723 MAE on ETTh1; DLinear achieved 3.189 MAE on ETTh2. Different datasets favored different models.',note:'The MVP specification was reviewed in December 2026. Additional implementation and validation remain in progress.'},
+{id:'road',title:'Road Safety in France 2025',category:'Analytics & BI',filters:['Analytics & BI','Engineering'],art:'road',artLabel:'DATA MODEL · SCHEMATIC',description:'A team business intelligence project integrating accident records, building KPIs and interactive Tableau visualizations.',metric:'55,093 accidents · 4 source CSVs',tags:['Tableau','Excel','Snowflake schema','ONISR'],context:'Team BI project · EPITA · December 2026',overview:'A four-person project designed to turn French road safety records into reliable analytical datasets and visual reporting.',contribution:['Contributed to data cleaning and integration across accident, vehicle, person, and related source files.','Co-designed a snowflake schema and data dictionary and contributed to relational integrity checks.','Co-developed three Tableau views: a map, line chart, and bar chart, with calculated KPIs, LOD expressions, and severity analysis.'],result:'Integrated 55,093 accident records, 93,865 vehicle records, and 126,376 person records. Integrity checks confirmed vehicle and person records linked to an accident.'},
+{id:'nexora',title:'NEXORA',category:'AI & ML',filters:['AI & ML','Engineering'],art:'rag',artLabel:'RETRIEVAL · SCHEMATIC',description:'An agentic AI assistant with hybrid retrieval, citations, and traceable execution.',metric:'1,322 entries · 14 sources',tags:['Python','FAISS','BM25','Gradio','RAG'],context:'Kaggle Week team project · EPITA · 2026',overview:'A citation-grounded assistant combining semantic and lexical search, with a web interface for inspecting the retrieval and reasoning workflow.',contribution:['Built the Gradio web interface for the assistant.','Implemented execution-trace logging to inspect retrieval behavior and tool calls during evaluation.','Contributed to integration and testing of the hybrid retrieval assistant.'],result:'The team assistant covered 1,322 entries across 14 sources and supported inspection of execution traces.'},
+{id:'insurance',title:'Medical Insurance MLOps',category:'Engineering',filters:['Engineering','AI & ML'],art:'pipeline',artLabel:'MLOPS · SCHEMATIC',description:'An automated data quality and machine learning pipeline with containerized services.',metric:'End-to-end pipeline · 5-person team',tags:['Airflow','Docker','PostgreSQL','Great Expectations'],context:'Team MLOps project · EPITA · 2026',overview:'A reproducible project covering ingestion, preprocessing, data validation, training, and deployment for medical insurance data.',contribution:['Led infrastructure work within a five-person team; built the Docker stack, ingestion DAG, and API/dashboard scaffolds.','Supported reproducible data validation workflows and resolved migration and environment issues.','Reviewed pull requests and contributed to the integration of pipeline components.'],result:'Integrated data ingestion, validation, processing, model training and serving in a reproducible workflow.',repo:'https://github.com/HeetPatel3184/medical-insurance-mlops-pipeline'},
+{id:'tradeverse',title:'TradeVerse',category:'Analytics & BI',filters:['Analytics & BI','Engineering'],art:'market',artLabel:'MARKET SIGNAL · ILLUSTRATION',description:'Financial data analytics, interactive market monitoring, watchlists, and paper trading.',metric:'40% faster data retrieval in project tests',tags:['Python','Django','Pandas','yfinance','GitHub Actions'],context:'Financial data analytics application',overview:'An application for monitoring historical market data and exploring quantitative indicators through dashboards, watchlists, alerts, and simulated trades.',contribution:['Developed a market-data pipeline and interactive visualizations.','Implemented moving-average crossover indicators, backtesting, and paper-trading functionality.','Optimized database queries and added tests using mocked market data.'],result:'Optimized database queries reduced data retrieval time by 40% in project testing.',repo:'https://github.com/HeetPatel3184/Stock-Monitoring-and-Trading-System'},
+{id:'campus',title:'CampusPulse',category:'Engineering',filters:['Engineering'],art:'cloud',artLabel:'CLOUD · SCHEMATIC',description:'Cloud infrastructure and deployment workflows for a containerized application.',metric:'AWS deployment · Monitoring & recovery',tags:['AWS EC2','ECS','ECR','CloudWatch','Docker'],context:'Cloud computing team project · EPITA · 2026',overview:'A cloud computing project exploring deployment and operational reliability for a containerized application.',contribution:['Contributed to containerized application deployment using AWS services.','Supported cloud monitoring with CloudWatch and backup/restore workflows.','Worked with team members on infrastructure and deployment integration.'],result:'Practical experience with AWS container services, monitoring, and recovery workflows.'},
+{id:'dataiku',title:'Dataiku Business Analytics',category:'Analytics & BI',filters:['Analytics & BI','AI & ML'],art:'analytics',artLabel:'ANALYTICS · ILLUSTRATION',description:'Structured data preparation, exploratory analysis, predictive modeling, and reporting in Dataiku DSS.',metric:'Data preparation · Predictive analysis',tags:['Dataiku DSS','Data Preparation','EDA','Reporting'],context:'Business analytics project · EPITA',overview:'A practical data analytics workflow using Dataiku to prepare structured datasets, explore relationships, and communicate model outputs.',contribution:['Prepared and transformed structured datasets with visual workflows and categorical feature processing.','Contributed to exploratory and statistical analysis.','Supported reporting and visualization of analytical and model results.'],result:'A structured data workflow supporting interpretation and reporting of analytical results.'}
+];
+const grid=document.querySelector('#project-grid');const accordion=document.querySelector('#project-accordion');const caption=document.querySelector('#accordion-caption');let activeFilter='All',activeView='accordion',activeProject=projects[0].id,hoverTimer;const dialog=document.querySelector('#project-dialog');const dialogContent=document.querySelector('#dialog-content');let lastTrigger=null;
+function cardTemplate(p){return `<article class="project-card"><div class="project-art"><canvas data-art="${p.art}" aria-hidden="true"></canvas><span class="art-label">${p.artLabel}</span></div><div class="project-body"><div class="project-category">${p.category}</div><h3>${p.title}</h3><p>${p.description}</p><div class="project-metric">${p.metric}</div><div class="tag-row">${p.tags.slice(0,4).map(t=>`<span class="tag">${t}</span>`).join('')}</div><div class="card-footer"><button class="details-button" data-project="${p.id}" aria-label="View case study: ${p.title}">View case study</button>${p.repo?`<a class="repo-link" href="${p.repo}" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository for ${p.title}">GitHub</a>`:''}</div></div></article>`}
+function accordionTemplate(p){const index=projects.indexOf(p);const x=(index%4)*100/3,y=Math.floor(index/4)*100;const selected=p.id===activeProject;return `<article class="accordion-panel${selected?' is-active':''}" data-id="${p.id}"><div class="accordion-photo" aria-hidden="true"><div class="tile-image" style="--tile-x:${x}%;--tile-y:${y}%"></div></div><span class="accordion-category">${p.category}</span><button class="accordion-select" type="button" data-select="${p.id}" aria-label="Show ${p.title}" aria-expanded="${selected}" aria-controls="accordion-detail-${p.id}"><span class="accordion-collapsed-label">${p.title}</span><span class="accordion-mini-icon" aria-hidden="true">+</span></button><div class="accordion-detail" id="accordion-detail-${p.id}" ${selected?'':'hidden'}><h3>${p.title}</h3><p>${p.description}</p><div class="accordion-metric">${p.metric}</div><button class="accordion-case-button" type="button" data-project="${p.id}" aria-label="View case study: ${p.title}">View case study</button></div></article>`}
+function activatePanel(id){const target=accordion.querySelector(`[data-id="${id}"]`);if(!target||activeProject===id&&target.classList.contains('is-active'))return;activeProject=id;accordion.querySelectorAll('.accordion-panel').forEach(panel=>{const selected=panel.dataset.id===id;panel.classList.toggle('is-active',selected);panel.querySelector('.accordion-select').setAttribute('aria-expanded',String(selected));panel.querySelector('.accordion-detail').hidden=!selected})}
+function renderProjects(filter=activeFilter){activeFilter=filter;const selection=projects.filter(p=>filter==='All'||p.filters.includes(filter));if(!selection.some(p=>p.id===activeProject))activeProject=selection[0]?.id;grid.innerHTML=selection.map(cardTemplate).join('');accordion.innerHTML=selection.map(accordionTemplate).join('');accordion.querySelectorAll('.accordion-panel').forEach(panel=>{panel.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&matchMedia('(hover:hover) and (pointer:fine)').matches){clearTimeout(hoverTimer);hoverTimer=setTimeout(()=>activatePanel(panel.dataset.id),140)}});panel.addEventListener('pointerleave',()=>clearTimeout(hoverTimer))});document.querySelector('#filter-status').textContent=`Showing ${selection.length} project${selection.length===1?'':'s'}`;requestAnimationFrame(drawAll)}
+function setView(view){activeView=view;accordion.hidden=view!=='accordion';caption.hidden=view!=='accordion';grid.hidden=view!=='grid';document.querySelectorAll('.view-button').forEach(btn=>{const active=btn.dataset.view===view;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active))});requestAnimationFrame(drawAll)}
+function showProject(id,trigger){const p=projects.find(x=>x.id===id);if(!p)return;lastTrigger=trigger;dialogContent.innerHTML=`<p class="dialog-kicker">${p.context}</p><h2 id="dialog-title">${p.title}</h2><p>${p.overview}</p><div class="dialog-metric">${p.result}</div><h3>My contribution</h3><ul>${p.contribution.map(x=>`<li>${x}</li>`).join('')}</ul>${p.note?`<h3>Project status</h3><p>${p.note}</p>`:''}<h3>Tools &amp; methods</h3><div class="tag-row">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>${p.repo?`<a class="dialog-link" href="${p.repo}" target="_blank" rel="noopener noreferrer">View repository on GitHub</a>`:''}`;dialog.showModal();document.body.classList.add('dialog-open');document.querySelector('#dialog-close').focus()}
+renderProjects();document.querySelectorAll('.filter').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button))});renderProjects(button.dataset.filter)}));document.querySelectorAll('.view-button').forEach(button=>button.addEventListener('click',()=>setView(button.dataset.view)));grid.addEventListener('click',e=>{const btn=e.target.closest('[data-project]');if(btn)showProject(btn.dataset.project,btn)});accordion.addEventListener('click',e=>{const detail=e.target.closest('[data-project]');if(detail){showProject(detail.dataset.project,detail);return}const select=e.target.closest('[data-select]');if(select)activatePanel(select.dataset.select)});accordion.addEventListener('keydown',e=>{if(!e.target.matches('.accordion-select'))return;const buttons=[...accordion.querySelectorAll('.accordion-select')];const index=buttons.indexOf(e.target);let next;if(['ArrowRight','ArrowDown'].includes(e.key))next=(index+1)%buttons.length;else if(['ArrowLeft','ArrowUp'].includes(e.key))next=(index-1+buttons.length)%buttons.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=buttons.length-1;else return;e.preventDefault();buttons[next].focus();activatePanel(buttons[next].dataset.select)});document.querySelector('#dialog-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const rect=dialog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)dialog.close()}});dialog.addEventListener('close',()=>{document.body.classList.remove('dialog-open');lastTrigger?.focus()});
+const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('nav');toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation')});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open navigation')}));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open navigation');toggle.focus()}});
+document.querySelector('#copy-email').addEventListener('click',async()=>{const status=document.querySelector('#copy-status');try{await navigator.clipboard.writeText('patelheet1412@gmail.com');status.textContent='Email address copied.'}catch{status.textContent='Copy this address: patelheet1412@gmail.com'}});
+if('IntersectionObserver' in window){const activeLinks=[...nav.querySelectorAll('a')];const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting)activeLinks.forEach(link=>link.classList.toggle('active',link.hash==='#'+entry.target.id))}},{rootMargin:'-20% 0px -65% 0px',threshold:0});document.querySelectorAll('main section[id]').forEach(s=>observer.observe(s))}
+// Canvas graphics are illustrative visual explanations, not fabricated project screenshots.
+function setupCanvas(canvas){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return null;const ratio=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);const ctx=canvas.getContext('2d');ctx.scale(ratio,ratio);return {ctx,w,h}}
+function line(ctx,x1,y1,x2,y2,color,width=1){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
+function round(ctx,x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke()}}
+function label(ctx,text,x,y,color='#bdcbd3',size=10,align='left'){ctx.fillStyle=color;ctx.font=`600 ${size}px Segoe UI, sans-serif`;ctx.textAlign=align;ctx.fillText(text,x,y)}
+function bg(ctx,w,h,top,bottom){const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,top);g.addColorStop(1,bottom);ctx.fillStyle=g;ctx.fillRect(0,0,w,h);for(let x=0;x<w;x+=24)line(ctx,x,0,x,h,'#ffffff08');for(let y=0;y<h;y+=24)line(ctx,0,y,w,y,'#ffffff08')}
+function drawSignal(){const canvas=document.querySelector('#signalCanvas');const result=setupCanvas(canvas);if(!result)return;const {ctx,w,h}=result;const plot={x:22,y:22,w:w-44,h:h-56};for(let x=0;x<=8;x++)line(ctx,plot.x+x*plot.w/8,plot.y,plot.x+x*plot.w/8,plot.y+plot.h,'#94bbac16');for(let y=0;y<=5;y++)line(ctx,plot.x,plot.y+y*plot.h/5,w-22,plot.y+y*plot.h/5,'#94bbac16');const series=(i)=>.48+Math.sin(i*.18)*.16+Math.sin(i*.50)*.065+Math.sin(i*.044)*.18;const N=110,cut=74;const xy=(i,offset=0)=>[plot.x+i/(N-1)*plot.w,plot.y+(series(i)+offset)*plot.h];const cutX=xy(cut)[0];ctx.fillStyle='#b8f26b0b';ctx.fillRect(cutX,plot.y,plot.x+plot.w-cutX,plot.h);ctx.setLineDash([4,5]);line(ctx,cutX,plot.y,cutX,plot.y+plot.h,'#c7ee9e65');ctx.setLineDash([]);ctx.beginPath();for(let i=cut;i<N;i++){const [x,y]=xy(i,-.035-(i-cut)*.002);i===cut?ctx.moveTo(x,y):ctx.lineTo(x,y)}for(let i=N-1;i>=cut;i--){const [x,y]=xy(i,.035+(i-cut)*.002);ctx.lineTo(x,y)}ctx.closePath();ctx.fillStyle='#c8fa6740';ctx.fill();function path(start,end,color,width,dash=[]){ctx.beginPath();for(let i=start;i<=end;i++){const [x,y]=xy(i);i===start?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineJoin='round';ctx.lineCap='round';ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([])}path(0,cut,'#6ebccc',2.2);path(cut,N-1,'#c5f768',2.5,[6,4]);for(let i=4;i<cut;i+=8){const [x,y]=xy(i);ctx.beginPath();ctx.fillStyle='#a5d6dd';ctx.arc(x,y,2,0,Math.PI*2);ctx.fill()}label(ctx,'Observed',plot.x+4,plot.y+12,'#8dc6ce',10);label(ctx,'Forecast',cutX+8,plot.y+12,'#d7f0a8',10)}
+function drawArt(canvas,kind){const result=setupCanvas(canvas);if(!result)return;const {ctx,w,h}=result;const cx=w/2,cy=h/2;let green='#c5f768',blue='#6bbcd6';
+if(kind==='forecast'||kind==='market'){bg(ctx,w,h,kind==='forecast'?'#172e3b':'#1c3229',kind==='forecast'?'#243c3c':'#132934');const left=16,right=w-15,top=39,bottom=h-18;for(let j=0;j<4;j++)line(ctx,left,top+j*(bottom-top)/3,right,top+j*(bottom-top)/3,'#cbd8d617');if(kind==='forecast'){const n=65;for(let k=0;k<2;k++){ctx.beginPath();for(let i=0;i<n;i++){const x=left+i/(n-1)*(right-left),y=top+(0.52+.22*Math.sin(i*.18)+.10*Math.sin(i*.63)+(k? .05*Math.sin(i*.36):0))*(bottom-top);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.strokeStyle=k?'#c5f768':'#5aaabb';ctx.lineWidth=k?2:1.6;ctx.stroke()}label(ctx,'Observed / forecast',right,bottom-4,'#a9c5c7',10,'right')}else{const count=28;for(let i=0;i<count;i++){const x=left+i*(right-left)/(count-1),y=top+(0.64-i*.013+.11*Math.sin(i*.7))*(bottom-top);const body=8+(i%4)*2,up=i%3!==0;line(ctx,x,y-9,x,y+body+6,up?'#8fdbab':'#e98e8e',1);ctx.fillStyle=up?'#70bca1':'#d37d85';ctx.fillRect(x-3,y,6,body)}for(let k=0;k<2;k++){ctx.beginPath();for(let i=0;i<60;i++){let x=left+i*(right-left)/59,y=top+(0.70-i*.0066+.075*Math.sin(i*.24-k*.6)+k*.08)*(bottom-top);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.strokeStyle=k?'#82bff5':'#e5e9a1';ctx.lineWidth=1.6;ctx.stroke()}}}
+else if(kind==='road'){bg(ctx,w,h,'#263f4c','#18313b');const nodes=[{x:cx-45,y:52,bw:90,bh:30,t:'Accidents',fill:'#385a50'},{x:cx-108,y:119,bw:93,bh:31,t:'Vehicles',fill:'#294655'},{x:cx+15,y:119,bw:93,bh:31,t:'People',fill:'#294655'}];line(ctx,cx,82,cx,99,'#8abea8',1.8);line(ctx,cx-62,99,cx+62,99,'#8abea8',1.8);line(ctx,cx-62,99,cx-62,119,'#8abea8',1.8);line(ctx,cx+62,99,cx+62,119,'#8abea8',1.8);nodes.forEach(n=>{round(ctx,n.x,n.y,n.bw,n.bh,6,n.fill,'#789b9a');label(ctx,n.t,n.x+n.bw/2,n.y+19,'#ecf6f1',11,'center')});for(let i=0;i<5;i++){ctx.beginPath();ctx.arc(w-18,49+i*17,2,0,Math.PI*2);ctx.fillStyle='#b9e875';ctx.fill()}}
+else if(kind==='rag'){bg(ctx,w,h,'#1f2c42','#263b4a');const x1=32,x2=cx,x3=w-34;const ys=[66,95,124];ys.forEach((y,i)=>{line(ctx,x1+23,y,x2-20,95,'#6d9db4',1.4);round(ctx,x1-9,y-9,37,18,4,'#334d66','#63839b');label(ctx,['Text','PDF','Data'][i],x1+9,y+3,'#d9e7f2',9,'center')});round(ctx,x2-30,75,60,40,9,'#354e4e','#b9e875');label(ctx,'Hybrid',x2,92,'#e1f3bb',11,'center');label(ctx,'search',x2,105,'#b7d4be',10,'center');line(ctx,x2+30,95,x3-30,95,'#a0c99b',1.7);round(ctx,x3-30,75,55,41,7,'#405465','#809baa');label(ctx,'Answer',x3-2,92,'#e6f0f3',10,'center');label(ctx,'Sources',x3-2,105,'#b6cad4',9,'center')}
+else if(kind==='pipeline'||kind==='cloud'){bg(ctx,w,h,kind==='cloud'?'#2a3346':'#18313b',kind==='cloud'?'#1e2d38':'#263e3e');let names=kind==='pipeline'?['Ingest','Validate','Train','Serve']:['Build','Registry','Deploy','Monitor'];const total=w-35,bw=(total-27)/4,y=75;for(let i=0;i<4;i++){const x=17+i*(bw+9);if(i<3)line(ctx,x+bw,y+26,x+bw+9,y+26,'#9cc5a8',1.6);round(ctx,x,y,bw,52,7,i===1?'#42654e':'#2e4655','#70969c');let xx=x+bw/2;ctx.strokeStyle=i===1?green:blue;ctx.lineWidth=1.3;if(i===0){for(let j=0;j<3;j++)round(ctx,xx-7,y+7+j*5,14,4,1,null,blue)}else if(i===1){ctx.beginPath();ctx.moveTo(xx-6,y+14);ctx.lineTo(xx-1,y+19);ctx.lineTo(xx+8,y+9);ctx.stroke()}else if(i===2){round(ctx,xx-7,y+8,14,14,2,null,blue);line(ctx,xx,y+8,xx,y+22,blue)}else{for(let j=0;j<3;j++)line(ctx,xx-8+j*7,y+22,xx-8+j*7,y+12-j*2,blue,3)}label(ctx,names[i],xx,y+39,'#e1eced',10,'center')}}
+else if(kind==='analytics'){bg(ctx,w,h,'#273b3a','#24374c');const x=22,y=48,cw=w*.53,ch=h-66;round(ctx,x,y,cw,ch,6,'#1b2b36','#5c787c');for(let i=0;i<7;i++){const bx=x+10+i*(cw-14)/7,bh=(.22+((i*7)%11)/14)*ch;ctx.fillStyle=i===4?green:'#65a6ba';ctx.fillRect(bx,y+ch-8-bh,(cw-20)/9,bh)}const rx=x+cw+10,rw=w-rx-14;round(ctx,rx,y,rw,ch,6,'#1b2b36','#5c787c');for(let i=0;i<5;i++){round(ctx,rx+9,y+11+i*16,rw-18,5,2,'#49616a');round(ctx,rx+9,y+11+i*16,(rw-18)*(.39+i*.12),5,2,'#88b99a')}}
+}
+function drawAll(){drawSignal();document.querySelectorAll('canvas[data-art]').forEach(c=>drawArt(c,c.dataset.art))}let resizeFrame=0;window.addEventListener('resize',()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(drawAll)});window.addEventListener('load',drawAll);

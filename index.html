@@ -1,204 +1,25 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Heet Patel — Data Science &amp; MLOps</title>
-<meta name="description" content="Heet Patel — MSc Computer Science student specializing in Data Science &amp; Analytics at EPITA, Paris. Data pipelines, ML, and MLOps projects.">
-<link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Heet Patel — MSc Data Science & Analytics at EPITA. Explore projects in data science, business intelligence, applied AI, and MLOps.">
+<meta name="theme-color" content="#101c28"><title>Heet Patel — Data & AI Portfolio</title>
+<link rel="stylesheet" href="css/style.css"><link rel="icon" type="image/png" href="assets/favicon.png">
 </head>
 <body>
-
-<nav class="site-nav">
-  <div class="wrap">
-    <a class="brand" href="index.html"><span class="led"></span>Heet Patel</a>
-    <ul class="navlinks" id="navlinks">
-      <li><a href="#about" data-spy>About</a></li>
-      <li><a href="#projects" data-spy>Projects</a></li>
-      <li><a href="#education" data-spy>Education</a></li>
-      <li><a href="#skills" data-spy>Skills</a></li>
-      <li><a href="#contact" data-spy>Contact</a></li>
-    </ul>
-    <button class="navtoggle" id="navtoggle" aria-label="Toggle menu">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-    </button>
-  </div>
-</nav>
-
-<main>
-
-<section class="hero">
-  <div class="blob blob-a"></div>
-  <div class="blob blob-b"></div>
-  <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <span class="kicker mono">MSc Computer Science · Data Science &amp; Analytics · EPITA, Paris</span>
-        <h1>Turning raw data into <span class="grad">pipelines</span> &mdash; and pipelines into decisions.</h1>
-        <p class="lede">I'm Heet Patel, based in Saint-Maur-des-Fossés, France. I build the infrastructure that keeps data pipelines reliable, and the models that run on top of them. Currently looking for a Data Science / Data Engineering internship for 2027.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#projects">View projects</a>
-          <a class="btn btn-outline" href="assets/resume.pdf" download>Download résumé</a>
-        </div>
-      </div>
-
-      <div>
-        <div class="avatar-stage">
-          <div class="cube">
-            <div class="face f-front">HP</div>
-            <div class="face f-back">DS</div>
-            <div class="face f-right">ML</div>
-            <div class="face f-left">🐍</div>
-            <div class="face f-top">📊</div>
-            <div class="face f-bottom">🐳</div>
-          </div>
-        </div>
-        <p class="avatar-caption">// placeholder 3D mark — swap for your own avatar</p>
-      </div>
-    </div>
-
-    <div class="log-panel">
-      <div class="log-head"><span></span><span></span><span></span></div>
-      <div class="log-line mono">$ whoami<span class="cursor"></span></div>
-      <div class="log-line mono">&gt; heet_patel — msc computer science, epita</div>
-      <div class="log-line mono">$ status --check</div>
-      <div class="log-line mono">&gt; pipeline: <span class="ok">healthy</span> · last_run: <span class="ok">passed</span></div>
-      <div class="log-line mono">&gt; availability: <span class="status">open_for_internship, 2027</span></div>
-    </div>
-
-    <div class="stat-strip">
-      <div class="stat" data-reveal style="--d:.05s">
-        <div class="n"><span data-count="3"></span></div>
-        <div class="l mono">SHIPPED PROJECTS</div>
-      </div>
-      <div class="stat" data-reveal style="--d:.15s">
-        <div class="n"><span data-count="5"></span></div>
-        <div class="l mono">TEAM MEMBERS LED</div>
-      </div>
-      <div class="stat" data-reveal style="--d:.25s">
-        <div class="n"><span data-count="2027"></span></div>
-        <div class="l mono">TARGET INTERNSHIP YEAR</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="about">
-  <div class="wrap">
-    <div class="section-head" data-reveal>
-      <span class="section-tag">about</span>
-      <h2>What I actually do</h2>
-    </div>
-    <p data-reveal style="max-width:62ch;color:var(--ink-soft);">I'm an MSc Computer Science student specializing in Data Science &amp; Analytics at EPITA, Paris, following a Bachelor of Science in Information Technology from Charotar University, Gujarat, India.</p>
-    <p data-reveal style="--d:.1s; max-width:62ch;color:var(--ink-soft);">My focus sits between <strong style="color:var(--ink);">data engineering and applied machine learning</strong> — most recently leading a five-person team through a full MLOps build: Docker, Airflow, and FastAPI, plus the unglamorous but essential work of making a pipeline hold up against real data. I'm currently strengthening that infrastructure side further while applying for 2027 internships.</p>
-  </div>
-</section>
-
-<section class="section" id="projects">
-  <div class="wrap">
-    <div class="section-head" data-reveal>
-      <span class="section-tag">run log</span>
-      <h2>Projects</h2>
-      <p style="color:var(--ink-soft); max-width:56ch;">A quick look — the full write-up for each lives on its own page.</p>
-    </div>
-
-    <div class="overview-grid">
-      <div class="overview-card" data-reveal style="--d:0s">
-        <h3>Medical Insurance MLOps Pipeline</h3>
-        <p>Led a 5-person team building a Docker/Airflow/FastAPI pipeline from scratch.</p>
-      </div>
-      <div class="overview-card" data-reveal style="--d:.08s">
-        <h3>Music Taste Prediction</h3>
-        <p>Random Forest classifier on 114k Spotify tracks, deployed with Streamlit.</p>
-      </div>
-      <div class="overview-card" data-reveal style="--d:.16s">
-        <h3>TradeVerse</h3>
-        <p>Real-time stock monitoring platform with an EMA backtesting engine.</p>
-      </div>
-    </div>
-
-    <a class="btn btn-primary section-footer-cta" data-reveal href="projects.html">View all projects in detail →</a>
-  </div>
-</section>
-
-<section class="section" id="education">
-  <div class="wrap">
-    <div class="section-head" data-reveal>
-      <span class="section-tag">training schedule</span>
-      <h2>Education</h2>
-    </div>
-
-    <div class="overview-grid">
-      <div class="overview-card" data-reveal style="--d:0s">
-        <h3>MSc Computer Science — Data Science &amp; Analytics</h3>
-        <p>EPITA, Paris, France · 2026 – Present</p>
-      </div>
-      <div class="overview-card" data-reveal style="--d:.08s">
-        <h3>Bachelor of Science in Information Technology</h3>
-        <p>Charotar University of Science &amp; Technology, Gujarat, India · 2022 – 2025</p>
-      </div>
-    </div>
-
-    <a class="btn btn-primary section-footer-cta" data-reveal href="education.html">View education in detail →</a>
-  </div>
-</section>
-
-<section class="section" id="skills">
-  <div class="wrap">
-    <div class="section-head" data-reveal>
-      <span class="section-tag">calibration</span>
-      <h2>Skills</h2>
-    </div>
-
-    <div class="tags" data-reveal style="margin-bottom:24px;">
-      <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Docker</span>
-      <span class="tag">Apache Airflow</span><span class="tag">FastAPI</span><span class="tag">scikit-learn</span>
-      <span class="tag">Git / GitHub</span><span class="tag">Django</span>
-    </div>
-
-    <a class="btn btn-primary section-footer-cta" data-reveal href="skills.html">View full skills breakdown →</a>
-  </div>
-</section>
-
-<section class="section" id="contact">
-  <div class="wrap">
-    <div class="section-head" data-reveal>
-      <span class="section-tag">output</span>
-      <h2>Get in touch</h2>
-      <p style="color:var(--ink-soft); max-width:56ch;">Open to Data Science and Data Engineering internships for 2027. Reach out if you're building something data-heavy and want an extra pair of hands.</p>
-    </div>
-
-    <div class="contact-grid">
-      <a class="contact-card" data-reveal style="--d:0s" href="mailto:patelheet1412@gmail.com">
-        <span class="label">Email</span>
-        <span class="value">patelheet1412@gmail.com</span>
-      </a>
-      <a class="contact-card" data-reveal style="--d:.06s" href="tel:+33752945558">
-        <span class="label">Phone</span>
-        <span class="value">+33 07 52 94 55 58</span>
-      </a>
-      <a class="contact-card" data-reveal style="--d:.12s" href="https://linkedin.com/in/heetpatel1412/" target="_blank" rel="noopener">
-        <span class="label">LinkedIn</span>
-        <span class="value">heetpatel1412</span>
-      </a>
-      <a class="contact-card" data-reveal style="--d:.18s" href="https://github.com/HeetPatel3184" target="_blank" rel="noopener">
-        <span class="label">GitHub</span>
-        <span class="value">HeetPatel3184</span>
-      </a>
-      <a class="contact-card" data-reveal style="--d:.24s" href="assets/resume.pdf" download>
-        <span class="label">Résumé</span>
-        <span class="value">Download PDF ↓</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer class="site-footer">
-  Built &amp; maintained by Heet Patel · Saint-Maur-des-Fossés, France
-</footer>
-
-<script src="js/main.js"></script>
-</body>
-</html>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="top"><div class="nav shell"><a class="brand" href="#top" aria-label="Heet Patel home"><span class="brandmark">hp<span>.</span></span><span class="brandtext">Heet Patel</span></a><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button><nav id="navigation" aria-label="Main navigation"><a href="#projects">Projects</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#resume">CV</a><a href="#contact">Contact</a></nav><a class="nav-cv" href="assets/Heet_Patel_General_CV.pdf" download>Download CV <span aria-hidden="true">⇩</span></a></div></header>
+<main id="main">
+<section class="hero"><div class="shell hero-grid"><div class="hero-copy"><span class="availability"><span class="status-dot"></span> Available for internships · February 2027</span><p class="hero-kicker">DATA SCIENCE &amp; ANALYTICS</p><h1>Heet Patel<span>.</span></h1><h2>Making complex data<br>mean something.</h2><p class="hero-description">MSc student at EPITA, Paris. I build analytical solutions, evaluate machine learning models, and engineer reliable data workflows.</p><div class="hero-actions"><a class="button primary" href="#projects">Explore my work</a><a class="button secondary" href="#contact">Get in touch</a></div><div class="hero-meta"><span class="pin" aria-hidden="true">⌖</span> Paris, France <span class="hero-divider"></span> MSc Computer Science, EPITA</div></div>
+<div class="hero-visual"><div class="visual-frame"><div class="visual-top"><div class="visual-label"><span class="orbit-mark" aria-hidden="true">✳</span> <span>Model evaluation</span></div><span class="visual-tag">ETT BENCHMARK</span></div><div class="visual-canvas"><canvas id="signalCanvas" aria-hidden="true"></canvas><div class="graphic-caption">Time-series signal <span>Illustration</span></div></div><div class="visual-readout"><span>TSFM-SELECT · RESEARCH</span><div class="winner-grid"><div><div class="winner-label">ETTh1 winner</div><div class="winner-number">1.723<span> MAE</span></div><div class="winner-model"><i></i>TimesFM 2.5</div></div><div><div class="winner-label">ETTh2 winner</div><div class="winner-number">3.189<span> MAE</span></div><div class="winner-model"><i></i>DLinear</div></div></div></div></div><div class="visual-note"><span>Research focus</span><strong>Zero-shot vs. trained models</strong></div></div>
+</div></section>
+<div class="strip"><div class="shell strip-inner"><span class="strip-heading">FOCUS AREAS</span><span>Machine Learning</span><span>Data Analytics</span><span>Business Intelligence</span><span>Data Engineering</span><span>MLOps &amp; Cloud</span></div></div>
+<section class="projects section shell" id="projects"><div class="section-heading"><div><p class="eyebrow">PROJECTS</p><h2>Selected work<span>.</span></h2></div><p>From exploratory analysis to model benchmarks and production-oriented data pipelines.</p></div><div class="project-controls"><div class="filter-row" role="group" aria-label="Filter projects"><button class="filter active" data-filter="All" aria-pressed="true">All projects</button><button class="filter" data-filter="AI & ML" aria-pressed="false">AI &amp; ML</button><button class="filter" data-filter="Analytics & BI" aria-pressed="false">Analytics &amp; BI</button><button class="filter" data-filter="Engineering" aria-pressed="false">Engineering</button></div><div class="view-switch" role="group" aria-label="Project view"><button type="button" class="view-button active" data-view="accordion" aria-pressed="true"><span class="layout-icon accordion-icon" aria-hidden="true"><i></i><i></i><i></i></span>Showcase</button><button type="button" class="view-button" data-view="grid" aria-pressed="false"><span class="layout-icon grid-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Grid</button></div></div><div class="project-accordion" id="project-accordion" aria-label="Interactive project showcase"></div><p class="accordion-caption" id="accordion-caption">Select a panel to explore a project. Images are illustrative.</p><div class="project-grid" id="project-grid" hidden></div><p id="filter-status" class="sr-only" aria-live="polite"></p></section>
+<section class="about section" id="about"><div class="shell about-grid"><div class="about-title"><p class="eyebrow">ABOUT ME</p><h2>Curiosity meets<br>engineering<span>.</span></h2><div class="about-mark" aria-hidden="true"><span>hp.</span><div></div><div></div></div></div><div class="about-content"><p class="about-lead">I’m Heet, a data science and analytics student based in the Paris region.</p><p>I’m pursuing an MSc in Computer Science at EPITA after completing a BSc in Information Technology at CHARUSAT University. My work spans machine learning, data quality, business intelligence, and the infrastructure that makes analytical systems reproducible.</p><p>I enjoy working at the intersection of practical engineering and evidence-based decision making — building systems, testing assumptions, and communicating results clearly.</p><div class="education"><h3>Education</h3><div class="education-row"><div class="school-symbol epita">E<span>.</span></div><div><strong>EPITA School of Engineering and Computer Science</strong><span>MSc Computer Science · Data Science &amp; Analytics</span><small>Paris, France · 2026–2027 (expected)</small></div></div><div class="education-row"><div class="school-symbol charusat">C<span>.</span></div><div><strong>CHARUSAT University</strong><span>BSc Information Technology</span><small>Gujarat, India · 2022–2025</small></div></div></div></div></div></section>
+<section class="skills section shell" id="skills"><div class="section-heading"><div><p class="eyebrow">TOOLKIT</p><h2>Technical skills<span>.</span></h2></div><p>The tools I use to move from raw data to useful, reliable systems.</p></div><div class="skills-grid"><article class="skill-card"><div class="skill-icon">{ }</div><h3>Programming &amp; data</h3><p>Python, SQL, JavaScript, Java, C, C++, Pandas, NumPy, Jupyter</p></article><article class="skill-card"><div class="skill-icon">∿</div><h3>Machine learning &amp; AI</h3><p>Scikit-learn, XGBoost, forecasting, RAG, FAISS, BM25, model evaluation</p></article><article class="skill-card"><div class="skill-icon">▥</div><h3>Analytics &amp; visualization</h3><p>Tableau, Excel, Dataiku, Streamlit, Matplotlib, KPI analysis</p></article><article class="skill-card"><div class="skill-icon">⛁</div><h3>Data engineering</h3><p>ETL, Airflow, Great Expectations, PostgreSQL, MongoDB, Redis, Neo4j</p></article><article class="skill-card"><div class="skill-icon">☁</div><h3>Cloud &amp; MLOps</h3><p>AWS EC2, ECS, ECR, CloudWatch, Docker, Linux, GitHub Actions</p></article><article class="skill-card"><div class="skill-icon">⌘</div><h3>Applications &amp; APIs</h3><p>FastAPI, Django, REST APIs, Gradio, Streamlit, Git, HTML &amp; CSS</p></article></div></section>
+<section class="resume section" id="resume"><div class="shell resume-grid"><div class="resume-copy"><p class="eyebrow">CURRICULUM VITAE</p><h2>One profile.<br>Many possibilities<span>.</span></h2><p class="resume-lead">A general CV for opportunities across data science, AI, analytics, business intelligence, data engineering, MLOps, and software development.</p><div class="resume-facts"><div><strong>MSc Computer Science</strong><span>Data Science &amp; Analytics · EPITA</span></div><div><strong>Available February 2027</strong><span>Internships and relevant entry-level roles</span></div><div><strong>Single-page, ATS-friendly PDF</strong><span>Technical skills, education, and project evidence</span></div></div><div class="resume-actions"><a class="button primary" href="assets/Heet_Patel_General_CV.pdf" download>Download general CV</a><a class="button cv-view" href="assets/Heet_Patel_General_CV.pdf" target="_blank" rel="noopener noreferrer">View full CV</a></div></div><div class="resume-document"><div class="resume-document-top"><div><span class="document-dot"></span>Heet_Patel_General_CV.pdf</div><span>1 page · PDF</span></div><a class="resume-preview" href="assets/Heet_Patel_General_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open the full curriculum vitae"><img src="assets/cv-preview.webp" alt="Preview of Heet Patel’s one-page general CV" loading="lazy" width="850" height="1202"></a></div></div></section>
+<section class="contact" id="contact"><div class="shell contact-grid"><div><p class="eyebrow">LET'S CONNECT</p><h2>Let's build something<br>meaningful<span>.</span></h2><p>I’m available from February 2027 for a six-month final-year internship or relevant entry-level opportunities across data, AI, analytics, and technology.</p><div class="contact-actions"><a class="button primary" href="mailto:patelheet1412@gmail.com">Send me an email</a><a class="button secondary" href="assets/Heet_Patel_General_CV.pdf" download>Download general CV</a></div></div><div class="contact-links"><div class="contact-item"><div><small>EMAIL</small><a href="mailto:patelheet1412@gmail.com">patelheet1412@gmail.com</a></div><button class="copy-button" id="copy-email" title="Copy email address" aria-label="Copy email address">Copy</button></div><div class="contact-item"><div><small>LINKEDIN</small><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/heetpatel1412">linkedin.com/in/heetpatel1412</a></div><a class="contact-open" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/heetpatel1412" aria-label="Open LinkedIn">↗</a></div><div class="contact-item"><div><small>GITHUB</small><a target="_blank" rel="noopener noreferrer" href="https://github.com/HeetPatel3184">github.com/HeetPatel3184</a></div><a class="contact-open" target="_blank" rel="noopener noreferrer" href="https://github.com/HeetPatel3184" aria-label="Open GitHub">↗</a></div><span id="copy-status" role="status" class="copy-status"></span></div></div></section>
+</main><footer><div class="shell footer-inner"><a class="brand" href="#top"><span class="brandmark">hp<span>.</span></span><span>Heet Patel</span></a><span>© 2026 Heet Patel · Paris, France</span><a href="#top">Back to top ↑</a></div></footer>
+<dialog id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-inner"><button class="dialog-close" id="dialog-close" aria-label="Close project details">×</button><div id="dialog-content"></div></div></dialog>
+<noscript><p class="noscript">Enable JavaScript to explore project case studies. Contact Heet at patelheet1412@gmail.com.</p></noscript><script src="js/main.js"></script>
+</body></html>
